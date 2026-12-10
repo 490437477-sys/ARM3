@@ -12,7 +12,7 @@
 | [`English/`](English) | English | the same kit in English |
 | [`Español/`](Español) | Español | consola web, consola Python, firmware, manual en PDF |
 | [`Português/`](Português) | Português (BR) | console web, console Python, firmware, manual em PDF |
-| корень репозитория | 中文 | servo_control.py, servo_control/ — исходные китайские программы; Servo_Arm3.pdf — ранняя английская памятка на две страницы |
+| корень репозитория | старая английская версия | `servo_control.py`, `servo_control/`, `Servo_Arm3.pdf` — комплект первого поколения, заменён папкой `English/`; покупателю ничего из этого не нужно |
 
 Материалы в комплекте пронумерованы в порядке чтения: 00 — список, 01 — краткое руководство, 02 — руководство по эксплуатации, 03 — веб-пульт и программа на Python, 04 — прошивка, 05 — разборы кода, 06 — старые документы.
 

@@ -12,7 +12,7 @@ A buyer needs nothing outside their language folder. Start with the quick-start 
 | [`Русский/`](Русский) | Русский | тот же комплект на русском языке |
 | [`Español/`](Español) | Español | consola web, consola Python, firmware, manual en PDF |
 | [`Português/`](Português) | Português (BR) | console web, console Python, firmware, manual em PDF |
-| repository root | 中文 | servo_control.py, servo_control/ — the original Chinese programs; Servo_Arm3.pdf is an early two-page English leaflet |
+| repository root | legacy English | `servo_control.py`, `servo_control/`, `Servo_Arm3.pdf` — the first-generation English kit, superseded by `English/`; a buyer does not need any of it |
 
 Each buyer kit is numbered in reading order: 00 index, 01 quick start, 02 manual, 03 web and Python consoles, 04 firmware, 05 code walkthroughs, 06 legacy documents.
 
