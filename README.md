@@ -12,7 +12,6 @@ A buyer needs nothing outside their language folder. Start with the quick-start 
 | [`Русский/`](Русский) | Русский | тот же комплект на русском языке |
 | [`Español/`](Español) | Español | consola web, consola Python, firmware, manual en PDF |
 | [`Português/`](Português) | Português (BR) | console web, console Python, firmware, manual em PDF |
-| repository root | legacy English | `servo_control.py`, `servo_control/`, `Servo_Arm3.pdf` — the first-generation English kit, superseded by `English/`; a buyer does not need any of it |
 
 Each buyer kit is numbered in reading order: 00 index, 01 quick start, 02 manual, 03 web and Python consoles, 04 firmware, 05 code walkthroughs, 06 legacy documents.
 
@@ -77,5 +76,7 @@ Only one program may hold the serial port at a time: web console, Python console
 - Code walkthroughs — how the firmware and the Python console are put together, and where their limits are.
 
 ## Support
+
+`qrcode.png` in the repository root is the print-ready QR code for this page: it resolves directly to <https://github.com/490437477-sys/ARM3> and can go on the box, the manual or a sticker.
 
 Open an issue in this repository: <https://github.com/490437477-sys/ARM3/issues>

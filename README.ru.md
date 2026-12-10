@@ -12,7 +12,6 @@
 | [`English/`](English) | English | the same kit in English |
 | [`Español/`](Español) | Español | consola web, consola Python, firmware, manual en PDF |
 | [`Português/`](Português) | Português (BR) | console web, console Python, firmware, manual em PDF |
-| корень репозитория | старая английская версия | `servo_control.py`, `servo_control/`, `Servo_Arm3.pdf` — комплект первого поколения, заменён папкой `English/`; покупателю ничего из этого не нужно |
 
 Материалы в комплекте пронумерованы в порядке чтения: 00 — список, 01 — краткое руководство, 02 — руководство по эксплуатации, 03 — веб-пульт и программа на Python, 04 — прошивка, 05 — разборы кода, 06 — старые документы.
 
@@ -77,5 +76,7 @@
 - Разборы кода — как устроены прошивка и программа на Python и где у них пределы.
 
 ## Поддержка
+
+`qrcode.png` в корне репозитория — готовый к печати QR-код этой страницы: он ведёт прямо на <https://github.com/490437477-sys/ARM3> и годится для коробки, руководства или наклейки.
 
 Создайте issue в этом репозитории: <https://github.com/490437477-sys/ARM3/issues>
