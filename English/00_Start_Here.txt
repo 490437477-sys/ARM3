@@ -1,0 +1,28 @@
+﻿ARM4 Robotic Arm - Buyer Kit
+========================================
+
+[START HERE]
+01_Quick_Start_Guide.docx ..... read first, about 10 minutes
+
+[FULL DOCUMENTATION]
+02_User_Manual_ARM4.docx ....... specifications, wiring, commands, trajectories, troubleshooting
+03_Web_Console\arm_web_controller_en.html ... browser console (double-click, nothing to install)
+03_Python_Console\arm_serial_console_en.py .. desktop console (needs Python)
+04_Firmware\servo_control_en\servo_control_en.ino ... sketch source (already flashed)
+05_Code_Walkthrough\ .......... firmware and Python console walkthroughs
+06_Legacy_Docs\ ............... early manual, reference only
+
+[SUGGESTED ORDER]
+1. Power up and drive it with the joysticks - nothing to install
+2. Open the web console - nothing to install, a browser is enough
+3. Install the Python console when you want dragging and trajectory recording
+4. Install the Arduino IDE only to change the firmware
+
+[NOTE: the early PDF differs from the current firmware]
+Button step: 2 deg per press in the PDF, 3 deg in the firmware.
+Sketch name: servo_control.ino / servo_control_zh.ino in the PDF, servo_control_en.ino here.
+Pins: use chapter 4 of the manual - S0->D11, S1->D10, S2->D9, S3->D5, S4->D7.
+
+[FIXED SETTINGS]
+Serial 9600 8N1, no baud selection; Serial Monitor line ending must be "Newline".
+Gripper 0-90 deg, the other four axes 0-180 deg.

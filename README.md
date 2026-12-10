@@ -1,88 +1,81 @@
-# Servo Arm Control System
+# ARM4 — five-axis desktop robotic arm
 
-A complete 5-servo robotic arm control system with three control methods.
+Documentation, firmware and host software for the ARM4 kit: five MG995 servos on an Arduino UNO R3, two on-board joysticks, and three ways of driving it — the joysticks, a browser console, a Python desktop console.
 
-## Hardware
+A buyer needs nothing outside their language folder. Start with the quick-start guide in it.
 
-- Arduino UNO R3 (main controller)
-- 2x Dual-axis Joystick Modules
-- 5x MG995 Servo Motors
-- Mechanical arm components
+## Languages
 
-## Pin Definition
+| Folder | Language | Inside |
+|---|---|---|
+| [`English/`](English) | English | buyer kit: quick start, manual, both consoles, firmware, code walkthroughs |
+| [`Русский/`](Русский) | Русский | тот же комплект на русском языке |
+| [`Español/`](Español) | Español | consola web, consola Python, firmware, manual en PDF |
+| [`Português/`](Português) | Português (BR) | console web, console Python, firmware, manual em PDF |
+| repository root | 中文 | servo_control.py, servo_control/ — the original Chinese programs; Servo_Arm3.pdf is an early two-page English leaflet |
 
-### Joystick Pins
-| Control | Pin |
-|---------|-----|
-| Joystick 1 X | A0 |
-| Joystick 1 Y | A1 |
-| Joystick 1 Button | D2 |
-| Joystick 2 X | A3 |
-| Joystick 2 Y | A2 |
-| Joystick 2 Button | D4 |
+Each buyer kit is numbered in reading order: 00 index, 01 quick start, 02 manual, 03 web and Python consoles, 04 firmware, 05 code walkthroughs, 06 legacy documents.
 
-### Servo Pins
-| Servo | Pin | Range |
-|-------|-----|-------|
-| Servo 0 | D5 | 0-180° |
-| Servo 1 | D9 | 0-180° |
-| Servo 2 | D10 | 0-180° |
-| Servo 3 | D11 | 0-180° |
-| Servo 4 | D7 | 0-90° |
+## Quick start
 
-## Control Logic
+1. Power the arm from a 9 V / 2 A supply. USB carries communication only: a computer port cannot drive five MG995 servos, and trying will make the board reboot in a loop.
+2. Work it from the joysticks first. Nothing to install, and it proves the hardware is sound.
+3. Then open `03_Web_Console/arm_web_controller_en.html` in Chrome or Edge — the browser console needs no installation either. Python is only required for the desktop console, which adds dragging and trajectory recording.
 
-| Control | Pin | Servo | Range | Function |
-|---------|-----|-------|-------|---------|
-| Joystick 1 X | A0 | Servo 0 | 0-180° | X-axis |
-| Joystick 1 Y | A1 | Servo 1 | 0-180° | Y-axis |
-| Joystick 1 Button | D2 | Servo 4 | 0-90° | +2°/press |
-| Joystick 2 X | A3 | Servo 2 | 0-180° | X-axis |
-| Joystick 2 Y | A2 | Servo 3 | 0-180° | Y-axis |
-| Joystick 2 Button | D4 | Servo 4 | 0-90° | -2°/press |
+On power-up all five servos go to 90°. That is the self-check pose written into the firmware, not a fault.
 
-## Quick Start
+## Wiring
 
-### Arduino Setup
-1. Open servo_control.ino in Arduino IDE
-2. Select Board: Arduino UNO
-3. Select COM port
-4. Upload sketch
-5. Open Serial Monitor (9600 baud)
+| Signal | Pin | Note |
+|---|---|---|
+| S0 base | D11 | 0–180° |
+| S1 shoulder | D10 | 0–180° |
+| S2 elbow | D9 | 0–180°, inverted inside the firmware |
+| S3 wrist | D5 | 0–180° |
+| S4 gripper | D7 | 0–90° only |
+| Joystick 1 X / Y / button | A0 / A1 / D2 | button advances the gripper +3° per press |
+| Joystick 2 X / Y / button | A3 / A2 / D4 | button retracts the gripper −3° per press |
 
-### Serial Commands
-| Command | Description |
-|---------|-------------|
-| 0 90 | Set Servo 0 to 90° |
-| 1 45 | Set Servo 1 to 45° |
-| 2 90 | Set Servo 2 to 90° |
-| 3 90 | Set Servo 3 to 90° |
-| 4 45 | Set Servo 4 to 45° (max 90°) |
-| 90 | Set ALL to 90° |
-| s | Show status |
-| h | Show help |
+> The servo pin order printed in the early control manual (D5, D9, D10, D11) belongs to a previous revision. Use the table above, or chapter 4 of the manual, or `servoPins[]` in the firmware. Getting it wrong swaps the base and the elbow, and every motion afterwards is scrambled.
 
-### Python GUI
-Requirements: Python 3.x, pyserial
+## Serial protocol
 
-Setup:
-```bash
-pip install pyserial
-```
+9600 8N1, line ending **Newline**. Only digits, spaces, `h` and `s` are accepted; every other character is dropped silently.
 
-Run:
-```bash
-python servo_control.py
-```
+| Command | Effect |
+|---|---|
+| `h` | print the help block |
+| `s` | report the five current angles |
+| `90` | all five axes to 90° |
+| `0 60` | axis 0 to 60° |
+| `0 90 90 90 40` | all five axes in one line |
 
-## Safety Warning
+Replies echo the target, never the actual angle — only `s` reports where the arm really is. At 25°/s a 90° move takes 3.6 s, so a command is accepted long before it is finished.
 
-### Power Supply
-After uploading code, switch from computer USB to external power supply (9V 2A or higher). MG995 servos require adequate power.
+## Firmware and host applications
 
-### Overload Protection
-Do not apply excessive force. Servo stall causes current surge and board restart.
+| File | What it is |
+|---|---|
+| `04_Firmware/servo_control_en/servo_control_en.ino` | the sketch: about 240 lines, stock Servo library, no other dependency |
+| `03_Python_Console/arm_serial_console_en.py` | tkinter console, pyserial, merges commands per axis and throttles to 45 ms |
+| `03_Web_Console/arm_web_controller_en.html` | single-file browser console over Web Serial, Chrome or Edge only |
+| `mac/servo_control_mac.py` | an earlier English console build for macOS, kept as published |
+
+Only one program may hold the serial port at a time: web console, Python console, Arduino Serial Monitor — one, never two.
+
+## Safety
+
+- 9 V / 2 A external supply. Never drive the servos from USB alone.
+- Never move the arm by hand while it is powered; the gear train is plastic.
+- Do not let the gripper stall against an object: stall current spikes and can reboot the board or burn a servo.
+- Power off before plugging or unplugging any servo lead.
+
+## Documentation
+
+- Quick start — the 30-minute path from box to motion.
+- User manual — specifications, wiring, protocol, trajectories, troubleshooting.
+- Code walkthroughs — how the firmware and the Python console are put together, and where their limits are.
 
 ## Support
 
-GitHub: https://github.com/490437477-sys/ARM3
+Open an issue in this repository: <https://github.com/490437477-sys/ARM3/issues>
